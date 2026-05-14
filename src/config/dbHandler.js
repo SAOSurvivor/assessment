@@ -1,6 +1,11 @@
 const mongoose = require("mongoose");
-const toJson = require("mongoose-jsonify");
 const connectDB = require("./db.js");
+
+let toJson;
+(async () => {
+  const m = await import("mongoose-jsonify");
+  toJson = m.default || m;
+})();
 
 const dbHandler = {
   connect: async () => {

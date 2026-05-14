@@ -1,10 +1,11 @@
+require('dotenv').config();
+
 const express = require('express');
 const morgan = require('morgan');
 const cors = require('cors');
 const path = require('path');
 const killPort = require('kill-port');
 
-require('dotenv').config();
 
 const app = express();
 const PORT = parseInt(process.env.PORT, 10) || 3001;
@@ -32,15 +33,16 @@ const checkPort = async (port, maxPort = 65535) => {
     console.log(`Port ${final_port} is free. Ready to start server.`);
 
     // Middleware
-    app.use(cors({ origin: `http://localhost:${final_port}` }));
+    app.use(cors({ origin: `http://127.0.0.1:${final_port}` }));
     app.use(express.json());
     app.use(morgan('dev'));
 
     // Routes
-    app.use('/api/items', require('./routes/items'));
-    app.use('/api/stats', require('./routes/stats'));
+    // app.use('/api/items', require('./routes/items'));
+    // app.use('/api/stats', require('./routes/stats'));
+    app.use('/api/contract', require('./routes/contract'));
 
-    require('./config/dbHandler.js').connect();
+    // require('./config/dbHandler.js').connect();
 
     /**
      * @route    [HTTP_METHOD] /api/endpoint

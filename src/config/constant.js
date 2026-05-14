@@ -1,5 +1,5 @@
 
-const EthMainnet = "https://mainnet.infura.io/v3/758874998f5bd0c393da094e1967a72b"
+const EthMainnet = process.env.QUICKNODE_URL || "https://mainnet.infura.io/v3/758874998f5bd0c393da094e1967a72b"
 const PolygonMainnet = "https://polygon-mainnet.infura.io/v3/758874998f5bd0c393da094e1967a72b"
 const BscMainnet = "https://bsc-dataseed.binance.org"
 const ArbitrumMainnet = "https://arb1.arbitrum.io/rpc"
